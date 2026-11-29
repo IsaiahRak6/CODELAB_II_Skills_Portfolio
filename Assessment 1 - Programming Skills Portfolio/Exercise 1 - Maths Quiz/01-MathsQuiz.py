@@ -1,6 +1,8 @@
+import os
 import random
 import tkinter as tk
 from tkinter import messagebox
+from PIL import Image, ImageTk
 
 # These 6 set of functions were added by generating the codes using the AI tool, Perplexity and also 
 # referencing from the 2 online sources listed below:
@@ -76,12 +78,28 @@ class MathQuizApp:
         self.current_problem = ""
         self.difficulty_name = ""
 
+# Adding "mathquiz_bg.jpg" as a background image for the app.
+        self.create_background("mathquiz_bg.jpg")
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        self.create_background(os.path.join(BASE_DIR, "mathquiz_bg.jpg"))
         self.create_menu_screen()
 
+    def create_background(self, image_path):
+        """Load the image, resize it to the window, and place it behind everything."""
+        try:
+            image = Image.open(image_path).resize((400, 400), Image.LANCZOS)
+            self.bg_image = ImageTk.PhotoImage(image)
+            self.bg_label = tk.Label(self.root, image=self.bg_image)
+            self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+            self.bg_label.lower()
+        except (FileNotFoundError, OSError):
+            self.bg_label = None
+
     def clear_window(self):
-        """Remove the widgets from the current screen."""
+        """Remove all widgets except the background image."""
         for widget in self.root.winfo_children():
-            widget.destroy()
+            if widget is not self.bg_label:
+                widget.destroy()
 
 # The Menu page consisting of a heading, text labels, and buttons to select a difficulty.
 
@@ -93,25 +111,22 @@ class MathQuizApp:
         tk.Label(
             self.root,
             text="Maths Quiz",
-            fg="yellow",
-            bg="black",
-            font=("Tahoma", 30)
+            fg="black",
+            font=("Tahoma", 30, "bold")
         ).pack(pady=(25, 20))
 
 # Subheadings labeled "Select Difficulty" and also displaying the difficulty menu text.
         tk.Label(
             self.root,
             text="Select Difficulty:",
-            bg=self.BACKGROUND,
-            fg="white",
+            fg="black",
             font=("Tahoma", 18)
         ).pack(pady=(0, 10))
 
         tk.Label(
             self.root,
             text=displayMenu(),
-            bg=self.BACKGROUND,
-            fg="white",
+            fg="black",
             font=("Tahoma", 15)
         ).pack(pady=(0, 15))
 
@@ -184,25 +199,22 @@ class MathQuizApp:
         tk.Label(
             self.root,
             text="Maths Quiz",
-            font=("Tahoma", 24),
-            fg="yellow",
-            bg="black"
+            font=("Tahoma", 24, "bold"),
+            fg="black",
         ).pack(pady=(15, 8))
 
         tk.Label(
             self.root,
             text=f"Difficulty: {self.difficulty_name}",
-            font=("Tahoma", 12),
-            fg="white",
-            bg=self.BACKGROUND
+            font=("Tahoma", 12,),
+            fg="black",
         ).pack(pady=(0, 8))
 
         self.question_label = tk.Label(
             self.root,
             text="",
             font=("Tahoma", 20),
-            fg="white",
-            bg=self.BACKGROUND
+            fg="black",
         )
         self.question_label.pack(pady=12)
 
@@ -236,8 +248,7 @@ class MathQuizApp:
             self.root,
             text="",
             font=("Tahoma", 11),
-            fg="yellow",
-            bg=self.BACKGROUND,
+            fg="black",
             wraplength=370
         )
         self.feedback_label.pack(pady=8)
@@ -246,8 +257,7 @@ class MathQuizApp:
             self.root,
             text="Score: 0/100",
             font=("Tahoma", 12),
-            fg="white",
-            bg=self.BACKGROUND
+            fg="black",
         )
         self.score_label.pack(pady=5)
 
